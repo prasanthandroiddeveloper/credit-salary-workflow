@@ -1,11 +1,12 @@
 require("../db")
 const { Worker } = require("@temporalio/worker")
-const activities = require("./activities")
+const { saveSalary } = require("./activities/salaryActivity");
+const { sendSalaryEmail } = require("./activities/emailActivity");
 
 async function start() {
   const worker = await Worker.create({
     workflowsPath: require.resolve("./workflows"),
-    activities,
+    activities: { saveSalary, sendSalaryEmail },
     taskQueue: "salary-task-queue"
   })
 

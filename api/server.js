@@ -48,4 +48,21 @@ app.post("/api/payroll/credit-salary",verifyHR, async (req, res) => {
   res.send({ message: "Salary processing started" })
 })
 
+app.post("/refresh", (req, res) => {
+  const { refreshToken } = req.body;
+
+  if (!refreshStore.has(refreshToken)) {
+    return res.status(403).json({ error: "Invalid refresh token" });
+  }
+
+  const newAccessToken = jwt.sign(
+    { userId: "HR001", role: "HR" },
+    SECRET,
+    { expiresIn: "15m" }
+  );
+
+  res.json({ accessToken: newAccessToken });
+});
+
+
 app.listen(3000, () => console.log("API running on 3000"))
